@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13">
+<title>SO2 TACTICS — База раскидок</title>
+<style>
+:root{--bg:#0b0e13;--panel:#121821;--panel2:#192331;--line:#293647;--text:#f3f5f8;--muted:#91a0b2;--gold:#e9ad49;--gold2:#f5cb7b;--red:#e36b6b;--green:#74c69d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29384b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#0b0e13e8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1.5px}.mark{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#f5cf7c,#b97823);color:#171108;display:grid;place-items:center;font-weight:1000;font-size:19px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:750}.btn:hover{border-color:#657b96}.btn.gold{background:var(--gold);color:#171108;border-color:var(--gold)}.btn.red{color:#ffaaaa;border-color:#713c3c;background:#281719}.btn.small{padding:7px 10px;font-size:12px}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.hero{padding:54px 0 26px}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2.5px;font-weight:900}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:590px;color:var(--muted);margin:0 0 22px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}.stats b{font-size:18px;color:var(--text);margin-right:4px}
+.toolbar{display:grid;grid-template-columns:1fr 180px 180px;gap:10px;margin:22px 0}.field{width:100%;background:#111821;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;outline:none}.field:focus{border-color:var(--gold)}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px;gap:10px}.heading h2{margin:0;font-size:21px}.heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(155deg,#17212d,#10151d);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.thumb{height:180px;background:linear-gradient(135deg,#273648,#111821);display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer}.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}.thumb .placeholder{font-size:12px;color:#93a3b7;letter-spacing:2px;font-weight:900}.tag{position:absolute;left:10px;top:10px;background:#080b10df;border:1px solid #ffffff25;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:850;text-transform:uppercase}
+.body{padding:13px}.body h3{margin:0 0 5px;font-size:16px}.desc{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px;margin:0 0 12px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px}.card-actions{display:flex;gap:7px;margin-top:11px}.empty{grid-column:1/-1;border:1px dashed #39495c;border-radius:15px;text-align:center;padding:40px 15px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}
+footer{margin-top:55px;border-top:1px solid #ffffff12;padding:24px 0 35px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;z-index:20;background:#000b;display:none;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.dialog{width:min(590px,100%);max-height:92vh;overflow:auto;background:#111821;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 24px 80px #000a}.dialog h2{margin:0 0 4px}.muted{color:var(--muted);font-size:12px;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.row{display:flex;flex-direction:column;gap:6px}.row.full{grid-column:1/-1}.row label{font-size:12px;color:#c0cad5;font-weight:750}.row textarea{min-height:78px;resize:vertical}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.hint{font-size:11px;color:var(--muted);margin-top:9px}.status{font-size:12px;margin-top:10px;color:var(--muted);min-height:18px}.status.error{color:#ff9b9b}.status.ok{color:var(--green)}
+.viewer{width:min(900px,100%)}.viewer img,.viewer video{width:100%;max-height:65vh;object-fit:contain;background:#05070a;border-radius:10px}.viewer h2{margin:13px 0 4px}.viewer p{white-space:pre-wrap;color:var(--muted)}
+.admin-state{font-size:11px;color:var(--green);padding:5px 8px;border:1px solid #285943;border-radius:20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}}
+@media(max-width:520px){.wrap{width:calc(100% - 22px)}.nav{height:61px}.brand{font-size:13px}.nav .btn{font-size:12px;padding:8px 10px}.hero{padding:38px 0 18px}.grid{gap:9px}.thumb{height:125px}.body{padding:10px}.body h3{font-size:14px}.desc{font-size:11px}.formgrid{grid-template-columns:1fr}.row.full{grid-column:auto}.admin-state{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="mark">S2</div><div>SO2 TACTICS<small>GRENADE LINEUP DATABASE</small></div></div>
+  <div class="nav-actions"><span id="adminState" class="admin-state" hidden>АДМИН</span><button class="btn" id="loginOpen">Вход</button><button class="btn gold" id="addOpen" hidden>＋ Добавить</button></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">COMMUNITY LINEUP DATABASE</div>
+    <h1>ТВОИ <span>РАСКИДКИ.</span><br>ТВОЯ ИГРА.</h1>
+    <p>Общая база раскидок для Standoff 2. Выбирай карту, находи нужную гранату и сохраняй полезные позиции.</p>
+    <div class="stats"><span><b id="count">0</b> раскидок</span><span><b id="mapsCount">0</b> карт</span><span>Открытый каталог</span></div>
+  </section>
+  <section class="toolbar">
+    <input class="field search" id="search" placeholder="Поиск по названию, карте или описанию…">
+    <select class="field" id="mapFilter"><option value="">Все карты</option></select>
+    <select class="field" id="typeFilter"><option value="">Все гранаты</option><option>Флешки</option><option>Хаешки</option><option>Смоки</option><option>Молики</option><option>Другое</option></select>
+  </section>
+  <div class="heading"><div><h2>Каталог раскидок</h2><p>Один общий список для всех посетителей</p></div></div>
+  <section class="grid" id="catalog"><div class="empty"><b>Загружаем каталог…</b>Подключаемся к базе данных.</div></section>
+</main>
+<footer><div class="wrap">SO2 TACTICS · Неофициальный фанатский проект. Standoff 2 является товарным знаком правообладателя.</div></footer>
+
+<div class="modal" id="loginModal"><div class="dialog">
+  <h2>Вход администратора</h2><p class="muted">Вход доступен только владельцу сайта.</p>
+  <form id="loginForm"><div class="formgrid">
+    <div class="row full"><label for="email">Электронная почта</label><input class="field" id="email" type="email" autocomplete="username" required></div>
+    <div class="row full"><label for="password">Пароль</label><input class="field" id="password" type="password" autocomplete="current-password" required></div>
+  </div><div class="actions"><button type="button" class="btn" id="cancelLogin">Закрыть</button><button class="btn gold" type="submit">Войти</button></div><div class="status" id="loginStatus" role="status"></div></form>
+</div></div>
+
+<div class="modal" id="editModal"><div class="dialog">
+  <h2 id="editHeading">Добавить раскидку</h2><p class="muted">Материалы будут доступны всем посетителям сайта.</p>
+  <form id="editForm"><div class="formgrid">
+    <div class="row"><label for="title">Название</label><input class="field" id="title" required maxlength="90" placeholder="Смок на плент A"></div>
+    <div class="row"><label for="mapName">Карта</label><input class="field" id="mapName" required maxlength="50" placeholder="Sandstone"></div>
+    <div class="row"><label for="grenadeType">Тип гранаты</label><select class="field" id="grenadeType"><option>Флешки</option><option>Хаешки</option><option>Смоки</option><option>Молики</option><option>Другое</option></select></div>
+    <div class="row"><label for="side">Сторона</label><select class="field" id="side"><option>Любая</option><option>Террористы</option><option>Спецназ</option></select></div>
+    <div class="row full"><label for="description">Описание / инструкция</label><textarea class="field" id="description" maxlength="1500" placeholder="Откуда бросать, куда целиться…"></textarea></div>
+    <div class="row full"><label for="media">Изображение или видео (необязательно)</label><input class="field" id="media" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></div>
+  </div><div class="hint">Рекомендуемый размер файла до 50 МБ. Если при редактировании файл не выбирать, старое медиа сохранится.</div>
+  <div class="actions"><button type="button" class="btn" id="cancelEdit">Отмена</button><button class="btn gold" type="submit" id="saveButton">Сохранить</button></div><div class="status" id="editStatus" role="status"></div></form>
+</div></div>
+
+<div class="modal" id="viewModal"><div class="dialog viewer">
+  <button class="btn small" id="closeView">✕ Закрыть</button><div id="viewContent"></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  ПЕРЕД ПУБЛИКАЦИЕЙ ЗАПОЛНИ ТРИ ПОЛЯ:
+  SUPABASE_URL  — Project URL из Supabase → Project Settings → API.
+  SUPABASE_ANON_KEY — publishable/anon key из того же раздела.
+  ADMIN_UID — UUID твоего пользователя из Supabase → Authentication → Users.
+  Никогда не вставляй сюда service_role/secret key.
+*/
+const SUPABASE_URL = "https://jhnqcnywpeskmawvdgig.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_j_d0-ed87jSSzFoeesisDQ_xZNeT4vj";
+const ADMIN_UID = "e236d809-df41-47b2-bed1-5467ab577a50";
+const BUCKET = "lineups";
+const GRENADE_TYPES = ["Флешки","Хаешки","Смоки","Молики","Другое"];
+const clientReady = window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20 && !ADMIN_UID.startsWith("ВСТАВЬ");
+const db = clientReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let items = [];
+let currentUser = null;
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+function esc(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showModal(id){$(id).classList.add("open");}
+function hideModal(id){$(id).classList.remove("open");}
+function setStatus(id,message,type=""){const el=$(id);el.textContent=message;el.className="status "+type;}
+function isAdmin(){return !!currentUser && currentUser.id === ADMIN_UID;}
+function syncAdminUI(){
+  $("addOpen").hidden=!isAdmin(); $("adminState").hidden=!isAdmin();
+  $("loginOpen").textContent=isAdmin()?"Выйти":"Вход";
+}
+function mediaUrl(path){
+  if(!path)return "";
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+function mediaMarkup(item){
+  const url=mediaUrl(item.media_path);
+  if(!url)return '<div class="placeholder">STANDOFF 2 · LINEUP</div>';
+  return item.media_type && item.media_type.startsWith("video/")
+    ? `<video src="${esc(url)}" muted playsinline preload="metadata"></video>`
+    : `<img src="${esc(url)}" alt="" loading="lazy">`;
+}
+function render(){
+  const query=$("search").value.trim().toLowerCase(), map=$("mapFilter").value, type=$("typeFilter").value;
+  const filtered=items.filter(x=>(!map||x.map_name===map)&&(!type||x.grenade_type===type)&&(!query||`${x.title} ${x.map_name} ${x.description||""} ${x.grenade_type}`.toLowerCase().includes(query)));
+  $("count").textContent=items.length; $("mapsCount").textContent=new Set(items.map(x=>x.map_name)).size;
+  const previous=$("mapFilter").value, maps=[...new Set(items.map(x=>x.map_name))].sort((a,b)=>a.localeCompare(b,"ru"));
+  $("mapFilter").innerHTML='<option value="">Все карты</option>'+maps.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("");
+  $("mapFilter").value=maps.includes(previous)?previous:"";
+  $("catalog").innerHTML=filtered.length?filtered.map(item=>`
+    <article class="card"><div class="thumb" data-open="${esc(item.id)}">${mediaMarkup(item)}<span class="tag">${esc(item.grenade_type)}</span></div>
+    <div class="body"><h3>${esc(item.title)}</h3><p class="desc">${esc(item.description||"Описание не добавлено.")}</p>
+    <div class="meta"><span>${esc(item.map_name)} · ${esc(item.side||"Любая")}</span><button class="btn small" data-open="${esc(item.id)}">Открыть</button></div>
+    ${isAdmin()?`<div class="card-actions"><button class="btn small" data-edit="${esc(item.id)}">Изменить</button><button class="btn small red" data-delete="${esc(item.id)}">Удалить</button></div>`:""}</div></article>`).join(""):`<div class="empty"><b>${items.length?"Ничего не найдено":"Пока здесь пусто"}</b>${items.length?"Попробуй изменить фильтры.":"Администратор ещё не добавил раскидки."}</div>`;
+  document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>openItem(el.dataset.open)));
+  document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>startEdit(el.dataset.edit)));
+  document.querySelectorAll("[data-delete]").forEach(el=>el.addEventListener("click",()=>deleteItem(el.dataset.delete)));
+}
+async function loadItems(){
+  if(!db){$("catalog").innerHTML='<div class="empty"><b>Нужно подключить Supabase</b>Заполни настройки в начале JavaScript-кода и опубликуй сайт.</div>';return;}
+  $("catalog").innerHTML='<div class="empty"><b>Загружаем каталог…</b>Подключаемся к общей базе.</div>';
+  const {data,error}=await db.from("lineups").select("*").order("created_at",{ascending:false});
+  if(error){$("catalog").innerHTML=`<div class="empty"><b>Не удалось загрузить каталог</b>${esc(error.message)}</div>`;return;}
+  items=data||[];render();
+}
+function openItem(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  const url=mediaUrl(item.media_path);
+  const media=url?(item.media_type?.startsWith("video/")?`<video src="${esc(url)}" controls playsinline></video>`:`<img src="${esc(url)}" alt="">`):"";
+  $("viewContent").innerHTML=`${media}<h2>${esc(item.title)}</h2><p>${esc(item.description||"Описание не добавлено.")}</p><div class="meta"><span>${esc(item.map_name)} · ${esc(item.grenade_type)} · ${esc(item.side||"Любая")}</span><span>${new Date(item.created_at).toLocaleDateString("ru-RU")}</span></div>`;
+  showModal("viewModal");
+}
+function startAdd(){
+  editingId=null;$("editHeading").textContent="Добавить раскидку";$("editForm").reset();$("media").value="";setStatus("editStatus","");
+  showModal("editModal");
+}
+function startEdit(id){
+  if(!isAdmin())return;
+  const item=items.find(x=>x.id===id);if(!item)return;
+  editingId=id;$("editHeading").textContent="Изменить раскидку";
+  $("title").value=item.title;$("mapName").value=item.map_name;$("grenadeType").value=item.grenade_type;
+  $("side").value=item.side||"Любая";$("description").value=item.description||"";$("media").value="";
+  setStatus("editStatus","");showModal("editModal");
+}
+async function uploadMedia(file){
+  if(!file)return {path:null,type:null};
+  if(file.size>50*1024*1024)throw new Error("Файл больше 50 МБ. Выбери файл поменьше.");
+  if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))throw new Error("Можно загружать только изображения и видео.");
+  const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+  const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  return {path,type:file.type};
+}
+async function removeMedia(path){
+  if(!path)return;
+  const {error}=await db.storage.from(BUCKET).remove([path]);
+  if(error)console.warn("Не удалось удалить старый медиафайл:",error.message);
+}
+async function saveLineup(event){
+  event.preventDefault();if(!isAdmin()){setStatus("editStatus","Нет прав администратора.","error");return;}
+  const button=$("saveButton");button.disabled=true;button.textContent="Сохраняем…";setStatus("editStatus","Загружаем данные…");
+  let uploaded=null;
+  try{
+    const file=$("media").files[0];
+    if(file)uploaded=await uploadMedia(file);
+    const payload={title:$("title").value.trim(),map_name:$("mapName").value.trim(),grenade_type:$("grenadeType").value,side:$("side").value,description:$("description").value.trim()};
+    if(uploaded){payload.media_path=uploaded.path;payload.media_type=uploaded.type;}
+    if(editingId){
+      const old=items.find(x=>x.id===editingId);
+      const {error}=await db.from("lineups").update(payload).eq("id",editingId);
+      if(error)throw error;
+      if(uploaded&&old?.media_path)await removeMedia(old.media_path);
+    }else{
+      const {error}=await db.from("lineups").insert(payload);
+      if(error)throw error;
+    }
+    hideModal("editModal");await loadItems();
+  }catch(error){
+    if(uploaded?.path)await removeMedia(uploaded.path);
+    setStatus("editStatus",error.message||"Не удалось сохранить раскидку.","error");
+  }finally{button.disabled=false;button.textContent="Сохранить";}
+}
+async function deleteItem(id){
+  if(!isAdmin())return;
+  const item=items.find(x=>x.id===id);if(!item)return;
+  if(!confirm(`Удалить раскидку «${item.title}»? Это действие нельзя отменить.`))return;
+  const {error}=await db.from("lineups").delete().eq("id",id);
+  if(error){alert("Не удалось удалить: "+error.message);return;}
+  if(item.media_path)await removeMedia(item.media_path);
+  await loadItems();
+}
+async function handleLogin(event){
+  event.preventDefault();if(!db){setStatus("loginStatus","Сначала настрой Supabase в коде.","error");return;}
+  const email=$("email").value.trim(),password=$("password").value;
+  setStatus("loginStatus","Проверяем данные…");
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){setStatus("loginStatus",error.message,"error");return;}
+  currentUser=data.user;syncAdminUI();
+  if(!isAdmin()){await db.auth.signOut();currentUser=null;syncAdminUI();setStatus("loginStatus","Этот аккаунт не назначен администратором.","error");return;}
+  hideModal("loginModal");await loadItems();
+}
+async function init(){
+  if(!db){loadItems();return;}
+  const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
+  if(currentUser&&!isAdmin()){await db.auth.signOut();currentUser=null;}
+  syncAdminUI();await loadItems();
+  db.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user||null;
+    if(currentUser&&!isAdmin()){db.auth.signOut();currentUser=null;}
+    syncAdminUI();render();
+  });
+}
+$("loginOpen").addEventListener("click",async()=>{
+  if(isAdmin()){if(confirm("Выйти из панели администратора?")){await db.auth.signOut();currentUser=null;syncAdminUI();render();}}
+  else{setStatus("loginStatus","");showModal("loginModal");}
+});
+$("addOpen").addEventListener("click",startAdd);
+$("cancelLogin").addEventListener("click",()=>hideModal("loginModal"));
+$("cancelEdit").addEventListener("click",()=>hideModal("editModal"));
+$("closeView").addEventListener("click",()=>hideModal("viewModal"));
+$("loginForm").addEventListener("submit",handleLogin);
+$("editForm").addEventListener("submit",saveLineup);
+$("search").addEventListener("input",render);$("mapFilter").addEventListener("change",render);$("typeFilter").addEventListener("change",render);
+init();
+</script>
+</body>
+</html>
